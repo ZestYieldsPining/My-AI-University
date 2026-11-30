@@ -27,9 +27,9 @@
 - **当前版本**：`V1.0`（个人知识库与大学成长管理系统建设，暂不跳到 Agent 编程）
 - **最后更新**：2026-11-30
 - **本周焦点**：
-  1. 完成 V1.0 仓库初始化与 GitHub Private 远端同步
-  2. 编写首批核心 AI 助手 Prompt（编程学习导师 + 英语与成长教练）
-  3. 启动 Python 工程化第 1 周任务与英语日常打卡
+  1. ✅ 已完成 V1.0 仓库初始化、GitHub Private 同步与首批 2 个 AI 助手上线
+  2. 🟦 推进 Python 工程化 Week 1（`venv`、`pathlib`、`dataclass`、`pytest`：实现 `daily-tasks.md` 任务统计器）
+  3. 🟦 启动每日 15 分钟技术英语打卡并记录到 `01-learning/english/daily-log.md`
 
 ## 4. 协作约束（所有 AI 助手必须遵守）
 
