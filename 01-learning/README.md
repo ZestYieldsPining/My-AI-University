@@ -5,6 +5,7 @@
 ## 当前已启用入口
 - 第 1 个月总进度表：[progress-tracker.md](./progress-tracker.md)
 - Python 工程化第 1 周计划：[python-engineering/week01-plan.md](./python-engineering/week01-plan.md)
+- Python 工程化第 2 周计划：[python-engineering/week02/week02-plan.md](./python-engineering/week02/week02-plan.md)
 - 每日英语轻量打卡本：[english/daily-log.md](./english/daily-log.md)
 
 ## V1.0 当前聚焦模块

@@ -17,7 +17,9 @@
 - [x] 补齐 P1 助手 Prompt（大学规划顾问 + 科研与自动化助手，当前助手中心已就绪 4/6）
 - [x] 将 P1 助手更新 `git push` 到 GitHub
 - [x] 补齐 `04-planning/` 大厂岗位差距矩阵与 `05-projects/` 作品集立项标准（**V1.0 完整闭环达成**）
-- [ ] 将 V1.0 收官提交 `git push` 到 GitHub
+- [x] 将 V1.0 收官提交 `git push` 到 GitHub
+- [x] 完成 Python 工程化 Week 2：重构为标准包 `task_tracker`、仓库级任务看板与 6 项单测（全仓 11 项单测通过）
+- [ ] 将 Week 2 成果 `git push` 到 GitHub
 
 ### 每日英语（15–30 分钟）
 - [ ] 词汇 / 听力 / 英文技术文档阅读（任选 1 项并记录 3 个新表达）
