@@ -15,7 +15,9 @@
 - [x] 完成 Python 工程化 Week 1 Step 2 & 3：实现 `week01/task_stats.py`、`test_task_stats.py`（5 项单测全部通过）并沉淀知识卡片
 - [x] 将 Week 1 代码与知识卡片 `git push` 同步到 GitHub
 - [x] 补齐 P1 助手 Prompt（大学规划顾问 + 科研与自动化助手，当前助手中心已就绪 4/6）
-- [ ] 将 P1 助手更新 `git push` 到 GitHub，并按需在 Gemini Pro 中配置 Gem
+- [x] 将 P1 助手更新 `git push` 到 GitHub
+- [x] 补齐 `04-planning/` 大厂岗位差距矩阵与 `05-projects/` 作品集立项标准（**V1.0 完整闭环达成**）
+- [ ] 将 V1.0 收官提交 `git push` 到 GitHub
 
 ### 每日英语（15–30 分钟）
 - [ ] 词汇 / 听力 / 英文技术文档阅读（任选 1 项并记录 3 个新表达）
