@@ -7,7 +7,9 @@
 ### 今日核心任务
 - [x] 确认 My-AI-University 2.0 最终架构
 - [x] 初始化本地 Git 仓库、`.gitignore` 与 V1.0 基础目录骨架
-- [ ] 创建 GitHub Private 仓库并完成首次推送（`git push`）
+- [x] 创建 GitHub Private 仓库并完成首次推送（`git push`）
+- [x] 编写首批 2 个高频 AI 助手 Prompt（编程学习导师 + 英语与成长教练）
+- [ ] 在 Gemini Pro / ChatGPT 中配置好这 2 个助手并完成一次测试对话
 
 ### 每日英语（15–30 分钟）
 - [ ] 词汇 / 听力 / 英文技术文档阅读（任选 1 项并记录 3 个新表达）
