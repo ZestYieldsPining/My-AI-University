@@ -133,11 +133,50 @@ body {
 
 .doc-viewer {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 20px; max-height: 68vh; overflow-y: auto;
+  padding: 22px 26px; max-height: 72vh; overflow-y: auto;
 }
-.doc-header { border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; }
+.doc-header { border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; }
+.doc-header-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .doc-header h2 { margin: 0 0 4px; font-size: 18px; }
 .doc-content { white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size: 14px; margin: 0; }
+
+.doc-rendered { font-size: 14.5px; line-height: 1.72; color: var(--text); }
+.doc-rendered h1 { font-size: 22px; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--border); }
+.doc-rendered h2 { font-size: 18px; margin: 24px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+.doc-rendered h3 { font-size: 15.5px; margin: 18px 0 8px; color: #1e293b; }
+.doc-rendered h4 { font-size: 14.5px; margin: 14px 0 6px; color: var(--primary); }
+.doc-rendered p { margin: 8px 0 12px; }
+.doc-rendered ul, .doc-rendered ol { margin: 8px 0 12px; padding-left: 22px; }
+.doc-rendered li { margin: 4px 0; }
+.doc-rendered hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+.doc-rendered blockquote {
+  margin: 12px 0; padding: 10px 14px; border-left: 4px solid var(--primary);
+  background: var(--primary-soft); border-radius: 0 8px 8px 0; color: #1e293b;
+}
+.doc-rendered code.md-inline {
+  background: #f1f5f9; color: #0f172a; padding: 2px 6px; border-radius: 5px;
+  font-family: Consolas, "Courier New", monospace; font-size: 13px;
+}
+.doc-rendered pre.md-code {
+  background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 10px;
+  overflow-x: auto; font-family: Consolas, "Courier New", monospace; font-size: 13px;
+  line-height: 1.55; margin: 12px 0;
+}
+.doc-rendered .md-table-wrap { overflow-x: auto; margin: 12px 0; }
+.doc-rendered table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.doc-rendered th, .doc-rendered td {
+  border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top;
+}
+.doc-rendered th { background: var(--bg); font-weight: 700; }
+.doc-rendered details.md-details {
+  border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px;
+  margin: 10px 0; background: #fafcff;
+}
+.doc-rendered details.md-details summary {
+  cursor: pointer; font-weight: 600; color: var(--primary); user-select: none;
+}
+.doc-rendered .md-details-body { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); }
+.doc-rendered a.md-doc-link { color: var(--primary); text-decoration: underline; cursor: pointer; }
 
 .section-intro { margin-bottom: 16px; }
 .section-intro h2 { margin: 0 0 4px; }

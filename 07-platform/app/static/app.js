@@ -74,11 +74,234 @@ async function loadOverview() {
   });
 }
 
+let currentDocPath = "";
+let docRawMode = false;
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function resolveRelativeDocPath(baseDocPath, href) {
+  if (!href || /^https?:\/\//i.test(href) || href.startsWith("#")) return null;
+  const cleanHref = href.split("#")[0].trim();
+  if (!cleanHref.toLowerCase().endsWith(".md")) return null;
+  const baseParts = baseDocPath ? baseDocPath.split("/").slice(0, -1) : [];
+  for (const part of cleanHref.split("/")) {
+    if (!part || part === ".") continue;
+    if (part === "..") {
+      if (baseParts.length > 0) baseParts.pop();
+    } else {
+      baseParts.push(part);
+    }
+  }
+  return baseParts.join("/");
+}
+
+function renderInlineMarkdown(escapedLine) {
+  const codeTokens = [];
+  let text = escapedLine.replace(/`([^`]+)`/g, (_, code) => {
+    const idx = codeTokens.length;
+    codeTokens.push(`<code class="md-inline">${code}</code>`);
+    return `\u0000ICODE${idx}\u0000`;
+  });
+  text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
+    const resolved = resolveRelativeDocPath(currentDocPath, href);
+    if (resolved) {
+      return `<a href="#" class="md-doc-link" data-doc-target="${escapeHtml(resolved)}">${label}</a>`;
+    }
+    if (/^https?:\/\//i.test(href)) {
+      return `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+    }
+    return `<span>${label}</span>`;
+  });
+  text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  text = text.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  return text.replace(/\u0000ICODE(\d+)\u0000/g, (_, i) => codeTokens[Number(i)]);
+}
+
+function renderMarkdownBlocks(rawText) {
+  // 1. 先提取围栏代码块（避免内部语法被后续规则误解析）
+  const codeBlocks = [];
+  let text = rawText.replace(/\r\n/g, "\n").replace(
+    /```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g,
+    (_, lang, code) => {
+      const idx = codeBlocks.length;
+      const cls = lang ? ` data-lang="${escapeHtml(lang)}"` : "";
+      codeBlocks.push(`<pre class="md-code"${cls}><code>${escapeHtml(code.replace(/\n$/, ""))}</code></pre>`);
+      return `\n\u0000CBLOCK${idx}\u0000\n`;
+    },
+  );
+
+  // 2. 提取折叠自测题块 <details><summary>...</summary>...</details>
+  const detailsBlocks = [];
+  text = text.replace(
+    /<details>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/gi,
+    (_, sumText, bodyText) => {
+      const idx = detailsBlocks.length;
+      const summaryHtml = renderInlineMarkdown(escapeHtml(sumText.trim()));
+      const bodyHtml = renderMarkdownBlocks(bodyText.trim());
+      detailsBlocks.push(
+        `<details class="md-details"><summary>${summaryHtml}</summary><div class="md-details-body">${bodyHtml}</div></details>`,
+      );
+      return `\n\u0000DBLOCK${idx}\u0000\n`;
+    },
+  );
+
+  const lines = text.split("\n");
+  const out = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+    const trimmed = line.trim();
+
+    if (!trimmed) {
+      i += 1;
+      continue;
+    }
+
+    const codeMatch = trimmed.match(/^\u0000CBLOCK(\d+)\u0000$/);
+    if (codeMatch) {
+      out.push(codeBlocks[Number(codeMatch[1])]);
+      i += 1;
+      continue;
+    }
+
+    const detMatch = trimmed.match(/^\u0000DBLOCK(\d+)\u0000$/);
+    if (detMatch) {
+      out.push(detailsBlocks[Number(detMatch[1])]);
+      i += 1;
+      continue;
+    }
+
+    if (/^---+$/.test(trimmed)) {
+      out.push("<hr>");
+      i += 1;
+      continue;
+    }
+
+    const heading = trimmed.match(/^(#{1,4})\s+(.*)$/);
+    if (heading) {
+      const level = heading[1].length;
+      out.push(`<h${level}>${renderInlineMarkdown(escapeHtml(heading[2]))}</h${level}>`);
+      i += 1;
+      continue;
+    }
+
+    if (trimmed.startsWith(">")) {
+      const quoteLines = [];
+      while (i < lines.length && lines[i].trim().startsWith(">")) {
+        quoteLines.push(renderInlineMarkdown(escapeHtml(lines[i].trim().replace(/^>\s?/, ""))));
+        i += 1;
+      }
+      out.push(`<blockquote>${quoteLines.join("<br>")}</blockquote>`);
+      continue;
+    }
+
+    // Markdown 表格
+    if (
+      trimmed.startsWith("|")
+      && i + 1 < lines.length
+      && /^\|?[\s:|-]+\|[\s:|-]*$/.test(lines[i + 1].trim())
+    ) {
+      const parseRow = (rowLine) => rowLine
+        .trim()
+        .replace(/^\|/, "")
+        .replace(/\|$/, "")
+        .split("|")
+        .map((c) => renderInlineMarkdown(escapeHtml(c.trim())));
+      const headers = parseRow(trimmed);
+      i += 2;
+      const rows = [];
+      while (i < lines.length && lines[i].trim().startsWith("|")) {
+        rows.push(parseRow(lines[i]));
+        i += 1;
+      }
+      const thead = `<thead><tr>${headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead>`;
+      const tbody = `<tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>`;
+      out.push(`<div class="md-table-wrap"><table>${thead}${tbody}</table></div>`);
+      continue;
+    }
+
+    // 无序列表 / 复选框
+    if (/^[-*]\s+/.test(trimmed)) {
+      const items = [];
+      while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+        let itemText = lines[i].trim().replace(/^[-*]\s+/, "");
+        if (/^\[[xX]\]\s*/.test(itemText)) {
+          itemText = "✅ " + itemText.replace(/^\[[xX]\]\s*/, "");
+        } else if (/^\[ \]\s*/.test(itemText)) {
+          itemText = "⬜ " + itemText.replace(/^\[ \]\s*/, "");
+        }
+        items.push(`<li>${renderInlineMarkdown(escapeHtml(itemText))}</li>`);
+        i += 1;
+      }
+      out.push(`<ul>${items.join("")}</ul>`);
+      continue;
+    }
+
+    // 有序列表
+    if (/^\d+\.\s+/.test(trimmed)) {
+      const items = [];
+      while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+        const itemText = lines[i].trim().replace(/^\d+\.\s+/, "");
+        items.push(`<li>${renderInlineMarkdown(escapeHtml(itemText))}</li>`);
+        i += 1;
+      }
+      out.push(`<ol>${items.join("")}</ol>`);
+      continue;
+    }
+
+    // 普通段落
+    const paraLines = [];
+    while (
+      i < lines.length
+      && lines[i].trim()
+      && !/^(#{1,4}\s+|>\s?|[-*]\s+|\d+\.\s+|---+$|\u0000)/.test(lines[i].trim())
+    ) {
+      paraLines.push(renderInlineMarkdown(escapeHtml(lines[i].trim())));
+      i += 1;
+    }
+    out.push(`<p>${paraLines.join("<br>")}</p>`);
+  }
+
+  return out.join("\n");
+}
+
+function updateDocModeUI() {
+  const renderedEl = $("#doc-rendered");
+  const rawEl = $("#doc-content");
+  const btn = $("#toggle-doc-mode");
+  if (docRawMode) {
+    renderedEl.classList.add("hidden");
+    rawEl.classList.remove("hidden");
+    btn.textContent = "切换：排版阅读";
+  } else {
+    renderedEl.classList.remove("hidden");
+    rawEl.classList.add("hidden");
+    btn.textContent = "切换：Markdown 源码";
+  }
+}
+
 async function openDocument(relPath) {
   const doc = await fetchJson(`/api/document?path=${encodeURIComponent(relPath)}`);
+  currentDocPath = doc.path;
   $("#doc-title").textContent = doc.title;
   $("#doc-path").textContent = doc.path;
   $("#doc-content").textContent = doc.content;
+  const renderedEl = $("#doc-rendered");
+  renderedEl.innerHTML = renderMarkdownBlocks(doc.content);
+  renderedEl.querySelectorAll("a.md-doc-link").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (a.dataset.docTarget) openDocument(a.dataset.docTarget);
+    });
+  });
+  updateDocModeUI();
   document.querySelectorAll(".doc-link").forEach((el) => {
     el.classList.toggle("active", el.dataset.path === relPath);
   });
@@ -123,7 +346,7 @@ async function runSearch() {
   const data = await fetchJson(`/api/search?q=${encodeURIComponent(q)}`);
   box.classList.remove("hidden");
   if (data.count === 0) {
-    box.innerHTML = `未找到包含「${q}」的记录。`;
+    box.textContent = `未找到包含「${q}」的记录。`;
     return;
   }
   box.innerHTML = `<strong>命中 ${data.count} 条（点击跳转）：</strong>`;
@@ -197,6 +420,10 @@ async function sendAgentMessage(message) {
 }
 
 $("#refresh-overview").addEventListener("click", loadOverview);
+$("#toggle-doc-mode").addEventListener("click", () => {
+  docRawMode = !docRawMode;
+  updateDocModeUI();
+});
 $("#search-btn").addEventListener("click", runSearch);
 $("#search-input").addEventListener("keydown", (e) => { if (e.key === "Enter") runSearch(); });
 $("#chat-form").addEventListener("submit", async (e) => {

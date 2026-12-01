@@ -82,10 +82,16 @@
         <aside class="doc-sidebar" id="doc-tree"></aside>
         <article class="doc-viewer">
           <div class="doc-header">
-            <h2 id="doc-title">选择左侧文档开始阅读</h2>
-            <code id="doc-path"></code>
+            <div class="doc-header-row">
+              <div>
+                <h2 id="doc-title">选择左侧文档开始阅读</h2>
+                <code id="doc-path"></code>
+              </div>
+              <button class="btn-ghost" id="toggle-doc-mode">切换：Markdown 源码</button>
+            </div>
           </div>
-          <pre class="doc-content" id="doc-content">点击左侧任意 Markdown 文档，即可在此处直接预览正文。</pre>
+          <div class="doc-rendered" id="doc-rendered">点击左侧任意 Markdown 文档，即可在此处开始排版阅读。</div>
+          <pre class="doc-content hidden" id="doc-content"></pre>
         </article>
       </div>
     </section>

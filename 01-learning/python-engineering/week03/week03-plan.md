@@ -1,31 +1,50 @@
-# Python 工程化 Week 3 实战计划：JSON 报告、Logging 日志、`.env` 配置与 `argparse` CLI
+# Python 工程化 Week 3 实验手册：JSON、Logging、`.env` 配置与 `argparse`
 
-- **演进目标**：将 Week 2 的内存任务看板升级为一个具备工业级外围设施的命令行工具 `task_cli`，直接预演 V3.0 自动化所需的 **JSON 输出、结构化日志、安全配置与防误覆盖机制**。
+> **前置必读**：先精读 [第 4 课：JSON 数据交换、标准日志、`.env` 配置与命令行开发](../../../02-knowledge/python-json-logging-cli-config.md)。
 
-## 核心工程能力对照
+---
 
-| 工程能力 | 对应文件 | 解决的实际问题 |
-| :--- | :--- | :--- |
-| **12-Factor 配置管理** | `task_cli/config.py` + `.env.example` | 遵循 `CLI 参数 > 系统环境变量 > .env 文件 > 默认值` 优先级；真实 `.env` 被 `.gitignore` 严格隔离 |
-| **标准日志系统（`logging`）** | `task_cli/logger.py` | 取代到处写 `print()` 调试；支持 `DEBUG`/`INFO`/`WARNING` 分级与可选本地 `.log` 审计日志 |
-| **JSON 序列化与安全落盘** | `task_cli/reporter.py` | 导出机器可读 JSON 报告；内置 `--dry-run` 试运行预览与**已存在文件防静默覆盖**（需显式 `--force`） |
-| **标准命令行（`argparse`）** | `task_cli/cli.py` | 自动生成 `--help` 文档、校验参数合法性并返回标准进程退出码（`0` 成功 / 非 `0` 失败） |
+## 一、源码逐文件导读
 
-## 常用运行命令（Windows PowerShell，位于 `d:\My-aiiuniversity`）
+按数据流从“配置加载 → 日志准备 → 扫描落盘 → 命令行解析”阅读 `week03/task_cli/`：
+
+1. **[config.py](./task_cli/config.py)**
+   - 重点读 `load_config()` 里的内部辅助函数 `get_setting()`：先查 `sys_env`（系统环境变量），再查 `file_env`（`.env` 文件），最后回退 `default`，再加上外层的 `cli_format or ...`，完美实现 4 层优先级！
+2. **[logger.py](./task_cli/logger.py)**
+   - 重点看第 17 行：为什么每次都先 `for handler in list(logger.handlers): handler.close(); logger.removeHandler(handler)`？（如果没有这 3 行，单元测试连续调两次 `run_cli`，屏幕就会把每条日志打两遍、三遍！）。
+3. **[reporter.py](./task_cli/reporter.py)**
+   - 看 `ScanReport.to_dict()` 和 `render_json()`（注意 `ensure_ascii=False, indent=2`）。
+   - 看 `safe_write_report()` 的两道安全门：`if dry_run:` 和 `if output_path.exists() and not force:`。
+4. **[cli.py](./task_cli/cli.py)**
+   - 看 `build_parser()` 如何把命令行参数变成强类型对象，看 `run_cli()` 如何返回进程退出码 `0 / 1 / 2`。
+
+---
+
+## 二、终端动手实验清单（Windows PowerShell，位于 `d:\My-aiiuniversity`）
+
+建议亲手把这 4 个实验全部跑一遍，感受什么是专业 CLI 工具：
 
 ```powershell
-# 1. 查看完整命令行帮助
+# 实验 1：查看自动生成的 --help 帮助文档
 .\.venv\Scripts\python.exe 01-learning/python-engineering/week03/main.py --help
 
-# 2. 在终端直接输出 JSON 格式任务报告（开启 INFO 日志）
-.\.venv\Scripts\python.exe 01-learning/python-engineering/week03/main.py --format json --log-level INFO
+# 实验 2：试运行预览写入文件（观察日志打在 stderr，且 logs/ 下不会真的生成 report.json）
+.\.venv\Scripts\python.exe 01-learning/python-engineering/week03/main.py --format json --output logs/report.json --dry-run --log-level INFO
 
-# 3. 安全试运行预览写入文件（--dry-run 不会真正修改磁盘）
-.\.venv\Scripts\python.exe 01-learning/python-engineering/week03/main.py --format json --output logs/report.json --dry-run
+# 实验 3：真正写入 report.json，然后故意不加 --force 再跑一次，观察“防静默覆盖拦截”！
+.\.venv\Scripts\python.exe 01-learning/python-engineering/week03/main.py --format json --output logs/report.json
+.\.venv\Scripts\python.exe 01-learning/python-engineering/week03/main.py --format json --output logs/report.json
 
-# 4. 真正导出 JSON 报告并写入本地运行日志（logs/ 已被 .gitignore 忽略）
-.\.venv\Scripts\python.exe 01-learning/python-engineering/week03/main.py --format json --output logs/report.json --log-file logs/run.log --force
-
-# 5. 运行 Week 3 全部单元测试
-.\.venv\Scripts\python.exe -m pytest -v 01-learning/python-engineering/week03/tests
+# 实验 4：加上 --force 允许覆盖，并查看 logs/run.log 里记录的审计日志
+.\.venv\Scripts\python.exe 01-learning/python-engineering/week03/main.py --format json --output logs/report.json --log-file logs/run.log --log-level INFO --force
 ```
+- **预期现象**：实验 3 第二次执行会被拦截报错（退出码非 0），实验 4 才会成功覆盖并生成审计日志。
+
+---
+
+## 三、小步微改练手题
+
+**任务目标**：给 `task_cli` 增加一个 `--only-pending` 开关参数，只输出还存在未完成任务（`todo > 0`）的文档！
+1. **改动位置 1**（[cli.py](./task_cli/cli.py)）：在 `build_parser()` 新增 `parser.add_argument("--only-pending", action="store_true", help="...")`。
+2. **改动位置 2**（[reporter.py](./task_cli/reporter.py)）：在 `scan_workspace()` 增加 `only_pending: bool = False` 参数，过滤掉 `todo == 0` 的文件。
+3. **验证**：在 [test_task_cli.py](./tests/test_task_cli.py) 新增一条测试并用 `pytest` 跑通，最后用 `ruff check .` 确认格式零警告。
