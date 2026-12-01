@@ -1,7 +1,7 @@
 """任务扫描、Text/JSON 报告格式化与安全写盘模块。"""
 
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 import json
 import logging
 from pathlib import Path
@@ -151,7 +151,7 @@ def scan_workspace(
             if logger:
                 logger.debug("已统计 %s (done=%d, todo=%d)", rel_str, done, todo)
 
-    generated_at = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
+    generated_at = datetime.now(UTC).astimezone().isoformat(timespec="seconds")
     report = ScanReport(
         root_name=resolved_root.name,
         generated_at=generated_at,
@@ -181,7 +181,9 @@ def safe_write_report(
     """
     if dry_run:
         if logger:
-            logger.info("[DRY-RUN] 预览写入 %s（共 %d 字符），未修改磁盘", output_path, len(content))
+            logger.info(
+                "[DRY-RUN] 预览写入 %s（共 %d 字符），未修改磁盘", output_path, len(content)
+            )
         return False
 
     if output_path.exists() and not force:

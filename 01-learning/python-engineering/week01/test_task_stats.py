@@ -3,7 +3,6 @@
 from pathlib import Path
 
 import pytest
-
 from task_stats import TaskSummary, analyze_task_file, parse_markdown_tasks
 
 

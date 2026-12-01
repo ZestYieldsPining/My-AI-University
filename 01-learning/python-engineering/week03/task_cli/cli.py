@@ -1,9 +1,9 @@
 """argparse 命令行解析与执行入口。"""
 
 import argparse
+from collections.abc import Sequence
 from pathlib import Path
 import sys
-from typing import Sequence
 
 from .config import ConfigError, load_config
 from .logger import setup_logger

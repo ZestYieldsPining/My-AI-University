@@ -6,7 +6,8 @@
 
 ### 今日核心任务
 - [x] 完成 Python 工程化 Week 3：构建 `task_cli`（JSON 报告、`logging` 日志、`.env` 配置优先级、`argparse` 与 `--dry-run`/防覆盖保护）及单元测试与知识卡片
-- [ ] 将 Week 3 成果 `git push` 到 GitHub，并实操一次 `--format json --dry-run` 命令
+- [x] 完成 Python 工程化 Week 4：`http_toolkit`（超时 + 指数退避重试）、GitHub 查询 CLI、`ruff` 全仓规范化（22 项单测通过）——**Month 1 Python 工程化主线收官**
+- [ ] 将 Week 3 + Week 4 成果 `git push` 到 GitHub
 - [ ] 每日英语（15–30 分钟）：发 `今日英语` 并在 [daily-log.md](../01-learning/english/daily-log.md) 记录 3 个表达
 
 ---

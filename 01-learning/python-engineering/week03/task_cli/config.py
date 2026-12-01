@@ -1,9 +1,9 @@
 """12-Factor 风格配置管理：支持 CLI 参数 > 系统环境变量 > .env 文件 > 默认值。"""
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 import os
 from pathlib import Path
-from typing import Mapping
 
 VALID_LOG_LEVELS: frozenset[str] = frozenset({"DEBUG", "INFO", "WARNING", "ERROR"})
 VALID_FORMATS: frozenset[str] = frozenset({"text", "json"})

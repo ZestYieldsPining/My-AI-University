@@ -1,0 +1,4 @@
+# 学习与自动化脚本的开发依赖（重建环境：python -m pip install -r requirements-dev.txt）
+pytest>=9.0
+httpx>=0.28
+ruff>=0.8

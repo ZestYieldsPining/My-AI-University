@@ -3,7 +3,6 @@
 from pathlib import Path
 
 import pytest
-
 from task_tracker import (
     InvalidDirectoryError,
     InvalidTaskFileError,

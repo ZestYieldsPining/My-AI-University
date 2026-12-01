@@ -7,6 +7,7 @@
 - Python 工程化第 1 周计划：[python-engineering/week01-plan.md](./python-engineering/week01-plan.md)
 - Python 工程化第 2 周计划：[python-engineering/week02/week02-plan.md](./python-engineering/week02/week02-plan.md)
 - Python 工程化第 3 周计划：[python-engineering/week03/week03-plan.md](./python-engineering/week03/week03-plan.md)
+- Python 工程化第 4 周计划：[python-engineering/week04/week04-plan.md](./python-engineering/week04/week04-plan.md)
 - 每日英语轻量打卡本：[english/daily-log.md](./english/daily-log.md)
 
 ## V1.0 当前聚焦模块
