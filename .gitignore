@@ -1,9 +1,14 @@
-# 敏感信息与环境变量（严禁上传 GitHub）
+# 敏感信息与环境变量（严禁上传 GitHub；仅允许安全模板 .env.example）
 .env
 .env.*
+!.env.example
 *.key
 *.pem
 secrets/
+
+# 运行日志（不提交到 Git）
+*.log
+logs/
 
 # Python 运行环境与缓存
 .venv/

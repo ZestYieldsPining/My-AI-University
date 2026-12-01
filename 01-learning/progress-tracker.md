@@ -11,7 +11,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **Week 1** | 环境隔离、类型与文件处理 | `venv`、`typing`、`dataclass`、`pathlib`、`pytest` 入门 | 已产出 `task_stats.py` + 5 项 `pytest` 单测全过 + 知识卡片 | ✅ 已产出（待精读） |
 | **Week 2** | 面向对象与模块/包组织 | `class` 设计、模块化拆分、`__init__.py`、自定义异常 | 已重构为 `task_tracker` 包 + 仓库级看板 + 6 项单测全过 + 知识卡片 | ✅ 已产出（待精读） |
-| **Week 3** | JSON、日志与配置管理 | `json`、`logging`、`.env` 环境变量（不入库）、CLI 参数 `argparse` | 支持输出 JSON 报告与本地运行日志 | ⬜ 未开始 |
+| **Week 3** | JSON、日志与配置管理 | `json`、`logging`、`.env` 环境变量（不入库）、CLI 参数 `argparse` | 已产出 `task_cli`（JSON 导出、stderr/文件日志、`.env` 优先级、dry-run 防覆盖）+ 4 项单测全过 + 知识卡片 | ✅ 已产出（待精读） |
 | **Week 4** | HTTP 请求与工程规范收尾 | `httpx`、超时与重试、基础代码风格检查（`ruff`） | 编写一个带重试与日志的公开 API 抓取小工具 | ⬜ 未开始 |
 
 ---

@@ -2,6 +2,15 @@
 
 > 原则：每天核心任务不超过 3 项，英语融入日常，不默认安排高数。
 
+## 2026-12-01（周二）
+
+### 今日核心任务
+- [x] 完成 Python 工程化 Week 3：构建 `task_cli`（JSON 报告、`logging` 日志、`.env` 配置优先级、`argparse` 与 `--dry-run`/防覆盖保护）及单元测试与知识卡片
+- [ ] 将 Week 3 成果 `git push` 到 GitHub，并实操一次 `--format json --dry-run` 命令
+- [ ] 每日英语（15–30 分钟）：发 `今日英语` 并在 [daily-log.md](../01-learning/english/daily-log.md) 记录 3 个表达
+
+---
+
 ## 2026-11-30（周一）
 
 ### 今日核心任务
@@ -19,7 +28,7 @@
 - [x] 补齐 `04-planning/` 大厂岗位差距矩阵与 `05-projects/` 作品集立项标准（**V1.0 完整闭环达成**）
 - [x] 将 V1.0 收官提交 `git push` 到 GitHub
 - [x] 完成 Python 工程化 Week 2：重构为标准包 `task_tracker`、仓库级任务看板与 6 项单测（全仓 11 项单测通过）
-- [ ] 将 Week 2 成果 `git push` 到 GitHub
+- [x] 将 Week 2 成果 `git push` 到 GitHub
 
 ### 每日英语（15–30 分钟）
 - [ ] 词汇 / 听力 / 英文技术文档阅读（任选 1 项并记录 3 个新表达）
