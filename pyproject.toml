@@ -14,4 +14,9 @@ select = ["E", "W", "F", "I", "B", "UP", "SIM"]
 force-sort-within-sections = true
 
 [tool.pytest.ini_options]
-testpaths = ["01-learning/python-engineering"]
+testpaths = [
+    "01-learning/python-engineering",
+    "01-learning/dsa",
+    "06-automation/tests",
+    "07-platform/tests",
+]

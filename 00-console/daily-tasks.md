@@ -7,8 +7,9 @@
 ### 今日核心任务
 - [x] 完成 Python 工程化 Week 3：构建 `task_cli`（JSON 报告、`logging` 日志、`.env` 配置优先级、`argparse` 与 `--dry-run`/防覆盖保护）及单元测试与知识卡片
 - [x] 完成 Python 工程化 Week 4：`http_toolkit`（超时 + 指数退避重试）、GitHub 查询 CLI、`ruff` 全仓规范化（22 项单测通过）——**Month 1 Python 工程化主线收官**
-- [ ] 将 Week 3 + Week 4 成果 `git push` 到 GitHub
-- [ ] 每日英语（15–30 分钟）：发 `今日英语` 并在 [daily-log.md](../01-learning/english/daily-log.md) 记录 3 个表达
+- [x] 完成 **My-AI-University 2.0 完整平台搭建**（补齐 6/6 AI 助手、算法/英语/进阶路线、`06-automation/` 安全自动化 CLI、`07-platform/` FastAPI 工作台与 Agent 原型、`LEARNING_GUIDE.md`）
+- [ ] 启动本地 Web 工作台 `.\.venv\Scripts\python.exe 07-platform/run.py` 并体验全部 4 个模块，同时将完整平台 `git push` 到 GitHub
+- [ ] 每日英语（15–30 分钟）：在工作台「六大 AI 助手台」一键复制英语教练提示词，完成今日打卡并记录到 [daily-log.md](../01-learning/english/daily-log.md)
 
 ---
 

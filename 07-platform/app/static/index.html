@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My-AI-University 2.0 工作台</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">AIU</span>
+      <div>
+        <h1>My-AI-University 2.0</h1>
+        <p class="subtitle">个人 AI 大学生操作系统 &amp; Agent 学习工作台</p>
+      </div>
+    </div>
+    <div class="status-pill" id="agent-mode-badge">检测模式中...</div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="overview">总控看板</button>
+    <button class="tab" data-tab="docs">知识与文档库</button>
+    <button class="tab" data-tab="assistants">六大 AI 助手台</button>
+    <button class="tab" data-tab="agent">Agent 实验室</button>
+  </nav>
+
+  <main class="container">
+    <!-- Tab 1: 总控看板 -->
+    <section id="tab-overview" class="panel active">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">全仓任务完成率</span>
+          <strong class="kpi-value" id="kpi-rate">--%</strong>
+          <span class="kpi-sub" id="kpi-counts">加载中...</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">长期知识卡片</span>
+          <strong class="kpi-value" id="kpi-cards">--</strong>
+          <span class="kpi-sub">02-knowledge/</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">已就绪 AI 助手</span>
+          <strong class="kpi-value" id="kpi-assistants">-- / 6</strong>
+          <span class="kpi-sub">共享 PROFILE.md 上下文</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">活跃学习模块</span>
+          <strong class="kpi-value" id="kpi-modules">--</strong>
+          <span class="kpi-sub">Python / 算法 / 英语</span>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <h2 id="daily-date-title">今日核心任务</h2>
+            <button class="btn-ghost" id="refresh-overview">刷新</button>
+          </div>
+          <p class="hint">点击复选框可直接修改 <code>00-console/daily-tasks.md</code> 并写入审计日志。</p>
+          <ul class="task-list" id="daily-task-list"></ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>各文档任务进度</h2>
+          </div>
+          <div id="file-progress-list" class="progress-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: 知识与文档库 -->
+    <section id="tab-docs" class="panel">
+      <div class="search-bar">
+        <input id="search-input" type="text" placeholder="全文检索全仓 Markdown（如：指数退避、FastAPI、Tool Calling）...">
+        <button class="btn-primary" id="search-btn">检索</button>
+      </div>
+      <div id="search-results" class="search-results hidden"></div>
+
+      <div class="docs-layout">
+        <aside class="doc-sidebar" id="doc-tree"></aside>
+        <article class="doc-viewer">
+          <div class="doc-header">
+            <h2 id="doc-title">选择左侧文档开始阅读</h2>
+            <code id="doc-path"></code>
+          </div>
+          <pre class="doc-content" id="doc-content">点击左侧任意 Markdown 文档，即可在此处直接预览正文。</pre>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tab 3: 六大 AI 助手台 -->
+    <section id="tab-assistants" class="panel">
+      <div class="section-intro">
+        <h2>六大专业 AI 助手（内置最新共享上下文）</h2>
+        <p>点击「一键复制完整提示词」，即可把 <code>PROFILE.md</code> + 助手 <code>System Prompt</code> 打包粘贴到 Gemini Pro 或 ChatGPT。</p>
+      </div>
+      <div id="assistants-grid" class="assistants-grid"></div>
+    </section>
+
+    <!-- Tab 4: Agent 实验室 -->
+    <section id="tab-agent" class="panel">
+      <div class="agent-layout">
+        <div class="chat-box card">
+          <div class="card-header">
+            <h2>Personal University Agent</h2>
+            <span class="hint">源码：<code>07-platform/app/agent.py</code></span>
+          </div>
+          <div class="quick-prompts">
+            <button class="chip" data-q="查看我当前的任务总进度">查看任务总进度</button>
+            <button class="chip" data-q="查看我的长期目标和个人画像">查看我的长期目标</button>
+            <button class="chip" data-q="检索关于指数退避的知识卡片">检索：指数退避</button>
+            <button class="chip" data-q="检索关于 FastAPI 的笔记">检索：FastAPI</button>
+          </div>
+          <div id="chat-messages" class="chat-messages">
+            <div class="msg bot">你好！我是你的个人 AI Agent 原型。你可以直接提问，我会自动调用本地只读工具查进度、读目标或检索知识库，并在右侧展示完整 Tool Calling 轨迹。</div>
+          </div>
+          <form id="chat-form" class="chat-input-row">
+            <input id="chat-input" type="text" placeholder="输入你的问题..." required>
+            <button type="submit" class="btn-primary">发送</button>
+          </form>
+        </div>
+
+        <aside class="trace-box card">
+          <div class="card-header">
+            <h2>Tool Calling 调用轨迹</h2>
+          </div>
+          <p class="hint">每次对话调用的工具名、参数 JSON 与本地真实返回结果会实时显示在这里，方便学习 Agent 闭环。</p>
+          <div id="tool-trace" class="trace-list">暂无调用记录</div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

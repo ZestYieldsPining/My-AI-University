@@ -24,12 +24,12 @@
 
 ## 3. 当前阶段与本周焦点
 
-- **当前版本**：`V1.0`（个人知识库与大学成长管理系统建设，暂不跳到 Agent 编程）
-- **最后更新**：2026-11-30
+- **当前版本**：`平台脚手架已建成（V1–V4 可运行底座）` — 当前由你依托平台学习源码并逐步接手二次开发
+- **最后更新**：2026-12-01
 - **本周焦点**：
-  1. ✅ 已完成 V1.0 仓库初始化、GitHub Private 同步与首批 2 个 AI 助手上线
-  2. 🟦 推进 Python 工程化 Week 1（`venv`、`pathlib`、`dataclass`、`pytest`：实现 `daily-tasks.md` 任务统计器）
-  3. 🟦 启动每日 15 分钟技术英语打卡并记录到 `01-learning/english/daily-log.md`
+  1. ✅ 完整平台底座已建成（Python Week 1–4、算法模板、6 大助手、自动化 CLI、`07-platform` Web 工作台）
+  2. 🟦 按 `LEARNING_GUIDE.md` 精读核心源码并每日使用 Web 工作台与技术英语打卡
+  3. 🟦 在 `01-learning/dsa/patterns.py` 亲手完成 2 道留空算法题，并准备接入大模型 API Key
 
 ## 4. 协作约束（所有 AI 助手必须遵守）
 
